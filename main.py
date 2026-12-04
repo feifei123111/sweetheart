@@ -1,12 +1,9 @@
 import os,json,re
 w=lambda s:re.findall(r'[^\W_]+',s)
 n=lambda s:[x for x in w(s)if x!='I'and x[0].isupper()]
-W=lambda s:{x.lower()for x in w(s)if len(x.lower())>2}
-M=dict(zip('happy sad tired anxious angry excited lonely bored'.split(),'yay hug nap calm vent hype alone game'.split()))
+W=lambda s:{y for x in w(s)if len(y:=x.lower())>2}
+V='yay hug nap calm vent hype alone game'.split()
 f=os.listdir('/input')[0]
 c=json.load(open('/input/'+f,'rb'))
-g=c['name'];h=c['history'];m=c['message']
-s=W(m)
-r=[z for x in h if x[0]=='u'and W(x[6:])&s for z in n(x[6:])]
-t=' '.join([g,M[c['mood']]]+r)+' ok'
-open('/output/'+f[:-3]+'.out','w').write(json.dumps({'reply':t,'remember':[*dict.fromkeys(n(m))][:10]}))
+m=c['message']
+json.dump(dict(reply=' '.join([c['name'],V['apadirnxngxconor'.find(c['mood'][1:3])//2]]+n(' '.join(y for x in c['history']if x[0]=='u'and W(y:=x[6:])&W(m))))+' ok',remember=[*{}.fromkeys(n(m))][:10]),open('/output/'+f[:-2]+'out','w'))
